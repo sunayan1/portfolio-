@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+
+@theme inline {
+  --color-burgundy: #5b0f18;
+  --color-cream: #f8f1e7;
+  --color-black: #0b0b0b;
+
+  --font-display: "Bricolage Grotesque Variable", "Arial Black", Arial, sans-serif;
+  --font-body: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+
+  --ease-ink: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+:root {
+  --burgundy: #5b0f18;
+  --cream: #f8f1e7;
+  --black: #0b0b0b;
+
+  /* Surface and ink roles. Changed per section through the tone classes below. */
+  --paper: #f8f1e7;
+  --ink: #0b0b0b;
+  --muted: #3e2a2d;
+  --rule: rgb(11 11 11 / 0.22);
+  color-scheme: light;
+}
+
+.tone-cream {
+  --paper: #f8f1e7;
+  --ink: #0b0b0b;
+  --muted: #3e2a2d;
+  --rule: rgb(11 11 11 / 0.22);
+}
+
+.tone-black {
+  --paper: #0b0b0b;
+  --ink: #f8f1e7;
+  --muted: #d8cdbe;
+  --rule: rgb(248 241 231 / 0.22);
+}
+
+.tone-burgundy {
+  --paper: #5b0f18;
+  --ink: #f8f1e7;
+  --muted: #ead6c5;
+  --rule: rgb(248 241 231 / 0.35);
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--burgundy);
+    color: var(--cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .surface {
+    background-color: var(--paper);
+    color: var(--ink);
+    transition:
+      background-color 0.7s var(--ease-ink),
+      color 0.7s var(--ease-ink);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.005em;
+  }
+
+  /* Editorial serif lead paragraph. */
+  .lede {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+
+  /* Hand-drawn underline: a wobbly stroke masked in currentColor, so it adapts to every tone. */
+  .hand-underline {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .hand-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.12em;
+    height: 0.42em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M2 10 C 36 4, 70 13, 108 8 S 172 5, 198 10' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M2 10 C 36 4, 70 13, 108 8 S 172 5, 198 10' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease-ink);
+    pointer-events: none;
+  }
+
+  .hand-underline:hover::after,
+  .hand-underline:focus-visible::after,
+  .hand-underline[aria-current="page"]::after,
+  .hand-underline[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Lets a whole row trigger the underline on its inner hand-underline element. */
+  .hand-group:hover .hand-underline::after,
+  .hand-group:focus-visible .hand-underline::after {
+    transform: scaleX(1);
+  }
+
+  .rule {
+    border-color: var(--rule);
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@layer utilities {
+  .rise {
+    animation: rise 1.1s var(--ease-ink) both;
+  }
+
+  .brush-in {
+    transform-origin: left center;
+    animation: brush-in 1.3s 0.35s var(--ease-ink) both;
+  }
+
+  .draw-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-line 1.8s 0.5s var(--ease-ink) forwards;
+  }
+
+  .fade-note {
+    animation: fade-note 1s 1.1s ease-out both;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes brush-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-note {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keeps the hero name and long emails from creating horizontal overflow. */
+.break-anywhere {
+  overflow-wrap: anywhere;
+}
